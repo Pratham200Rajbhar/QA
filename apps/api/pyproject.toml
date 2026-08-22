@@ -1,0 +1,5 @@
+[project]
+name = "clarity-qa-api"
+version = "1.0.0"
+description = "Clarity QA Dashboard — FastAPI backend"
+requires-python = ">=3.11"

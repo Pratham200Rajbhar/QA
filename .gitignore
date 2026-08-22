@@ -1,0 +1,37 @@
+# Node
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment files (never commit real values)
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Alembic (keep versions, ignore pycache)
+apps/api/alembic/__pycache__/
+apps/api/alembic/versions/__pycache__/

@@ -1,0 +1,137 @@
+/**
+ * Mock data for local development until the backend is wired up.
+ * Replace with real API calls once the backend is running.
+ */
+
+import { type Project, type Issue, type IssueDetail } from "@/lib/api-client";
+
+export const MOCK_PROJECTS: Project[] = [
+  {
+    id: 1,
+    clarity_project_id: "abc123xyz",
+    name: "Marketing site",
+    is_active: true,
+    ingestion_status: "healthy",
+    last_successful_ingest_at: new Date(Date.now() - 18 * 60000).toISOString(),
+    created_at: new Date(Date.now() - 7 * 86400000).toISOString(),
+    updated_at: new Date(Date.now() - 18 * 60000).toISOString(),
+    requests_used_today: 3,
+    requests_remaining_today: 7,
+    next_run_at: new Date(Date.now() + 4 * 3600000).toISOString(),
+    open_issue_count: 5,
+  },
+  {
+    id: 2,
+    clarity_project_id: "def456uvw",
+    name: "Checkout flow",
+    is_active: true,
+    ingestion_status: "degraded",
+    last_successful_ingest_at: new Date(Date.now() - 3 * 3600000).toISOString(),
+    created_at: new Date(Date.now() - 14 * 86400000).toISOString(),
+    updated_at: new Date(Date.now() - 3 * 3600000).toISOString(),
+    requests_used_today: 5,
+    requests_remaining_today: 5,
+    next_run_at: new Date(Date.now() + 2 * 3600000).toISOString(),
+    open_issue_count: 12,
+  },
+  {
+    id: 3,
+    clarity_project_id: "ghi789rst",
+    name: "Admin dashboard",
+    is_active: false,
+    ingestion_status: "failing",
+    last_successful_ingest_at: new Date(Date.now() - 2 * 86400000).toISOString(),
+    created_at: new Date(Date.now() - 30 * 86400000).toISOString(),
+    updated_at: new Date(Date.now() - 86400000).toISOString(),
+    requests_used_today: 0,
+    requests_remaining_today: 10,
+    next_run_at: null,
+    open_issue_count: 2,
+  },
+];
+
+export const MOCK_ISSUES: Issue[] = [
+  {
+    id: 1,
+    project_id: 1,
+    page_url: "https://example.com/pricing",
+    issue_type: "script_error",
+    rage_click_rate: 0.12,
+    dead_click_rate: 0.05,
+    script_error_rate: 0.42,
+    quickback_rate: 0.18,
+    session_count: 3420,
+    severity_score: 82.4,
+    severity: "high",
+    scoring_version: "v1.0",
+    status: "open",
+    first_seen: new Date(Date.now() - 5 * 86400000).toISOString(),
+    last_seen: new Date(Date.now() - 18 * 60000).toISOString(),
+    created_at: new Date(Date.now() - 5 * 86400000).toISOString(),
+    updated_at: new Date(Date.now() - 18 * 60000).toISOString(),
+  },
+  {
+    id: 2,
+    project_id: 1,
+    page_url: "https://example.com/checkout",
+    issue_type: "rage_click",
+    rage_click_rate: 0.38,
+    dead_click_rate: 0.14,
+    script_error_rate: 0.04,
+    quickback_rate: 0.09,
+    session_count: 1892,
+    severity_score: 54.7,
+    severity: "medium",
+    scoring_version: "v1.0",
+    status: "investigating",
+    first_seen: new Date(Date.now() - 3 * 86400000).toISOString(),
+    last_seen: new Date(Date.now() - 2 * 3600000).toISOString(),
+    created_at: new Date(Date.now() - 3 * 86400000).toISOString(),
+    updated_at: new Date(Date.now() - 2 * 3600000).toISOString(),
+  },
+  {
+    id: 3,
+    project_id: 1,
+    page_url: "https://example.com/blog/how-to-guide",
+    issue_type: "quickback",
+    rage_click_rate: 0.02,
+    dead_click_rate: 0.03,
+    script_error_rate: 0.01,
+    quickback_rate: 0.31,
+    session_count: 7840,
+    severity_score: 18.2,
+    severity: "low",
+    scoring_version: "v1.0",
+    status: "open",
+    first_seen: new Date(Date.now() - 7 * 86400000).toISOString(),
+    last_seen: new Date(Date.now() - 3600000).toISOString(),
+    created_at: new Date(Date.now() - 7 * 86400000).toISOString(),
+    updated_at: new Date(Date.now() - 3600000).toISOString(),
+  },
+];
+
+export const MOCK_ISSUE_DETAIL: IssueDetail = {
+  ...MOCK_ISSUES[0],
+  suggestion: {
+    id: 1,
+    issue_id: 1,
+    root_cause:
+      "A third-party analytics script is failing to load on the /pricing page, triggering uncaught JavaScript exceptions that interrupt the page interaction flow for a significant portion of users.",
+    fix_suggestion:
+      "Wrap the third-party script initialization in a try/catch block and add a resource loading error listener. Defer non-critical scripts to avoid blocking page interactivity. Consider using script loading with 'async' or 'defer' attributes.",
+    status: "completed",
+    failure_reason: null,
+    generated_at: new Date(Date.now() - 15 * 60000).toISOString(),
+    created_at: new Date(Date.now() - 15 * 60000).toISOString(),
+    updated_at: new Date(Date.now() - 15 * 60000).toISOString(),
+  },
+  status_history: [
+    {
+      id: 1,
+      from_status: null,
+      to_status: "open",
+      transitioned_at: new Date(Date.now() - 5 * 86400000).toISOString(),
+      note: null,
+    },
+  ],
+};
